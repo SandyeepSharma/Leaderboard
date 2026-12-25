@@ -1,0 +1,111 @@
+{
+  "top_n": 10,
+  "exclude_topics": ["awesome", "awesome-list", "awesome-lists", "lists", "books", "book", "interview", "interview-questions", "tutorial", "tutorials", "courses", "course", "roadmap", "learning-resources", "cheatsheets", "cheatsheet", "curriculum", "learn-to-code"],
+  "exclude_repos": [
+    "goldbergyoni/nodebestpractices",
+    "florinpop17/app-ideas",
+    "Asabeneh/30-Days-Of-Python",
+    "SimplifyJobs/Summer2027-Internships"
+  ],
+  "categories": [
+    {
+      "id": "ai-ml",
+      "name": "AI and machine learning",
+      "topics": ["ai", "llm", "machine-learning", "deep-learning"],
+      "include": [
+        "mattpocock/skills",
+        "deepseek-ai/deepseek-harness",
+        "multica-ai/andrej-karpathy-skills",
+        "anthropics/skills",
+        "msitarzewski/agency-agents",
+        "langflow-ai/langflow",
+        "ggml-org/llama.cpp",
+        "openai/whisper",
+        "deepseek-ai/DeepSeek-V3",
+        "xtekky/gpt4free",
+        "nextlevelbuilder/ui-ux-pro-max-skill",
+        "Leonxlnx/taste-skill",
+        "ruvnet/RuView",
+        "cathrynlavery/diagram-design"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "topics": ["frontend", "react", "css", "web-framework"],
+      "include": [
+        "nodejs/node",
+        "denoland/deno",
+        "axios/axios",
+        "fastapi/fastapi",
+        "sveltejs/svelte",
+        "django/django",
+        "laravel/laravel",
+        "vitejs/vite",
+        "caddyserver/caddy",
+        "appwrite/appwrite"
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "topics": ["mobile", "android", "ios", "react-native"],
+      "include": [
+        "localsend/localsend"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "topics": ["devops", "kubernetes", "containers", "monitoring"],
+      "include": [
+        "moby/moby",
+        "ansible/ansible",
+        "hashicorp/terraform",
+        "coollabsio/coolify",
+        "localstack/localstack"
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "topics": ["database", "data-science", "data-engineering", "data-visualization"],
+      "include": [
+        "supabase/supabase",
+        "elastic/elasticsearch",
+        "ClickHouse/ClickHouse",
+        "apache/spark",
+        "meilisearch/meilisearch"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "topics": ["security", "cybersecurity", "pentesting", "reverse-engineering"],
+      "include": [
+        "morluto/rea",
+        "dani-garcia/vaultwarden",
+        "FiloSottile/mkcert",
+        "danielmiessler/SecLists",
+        "Z4nzu/hackingtool",
+        "cloudflare/security-audit-skill"
+      ]
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer tools",
+      "topics": ["developer-tools", "editor", "terminal", "testing"],
+      "include": [
+        "anomalyco/opencode",
+        "ultraworkers/claw-code",
+        "anthropics/claude-code",
+        "openai/codex",
+        "github/spec-kit",
+        "neovim/neovim",
+        "zed-industries/zed",
+        "microsoft/playwright",
+        "astral-sh/uv"
+      ]
+    }
+  ]
+}
