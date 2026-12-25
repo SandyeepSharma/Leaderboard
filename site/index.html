@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GitHub stars leaderboard</title>
+<meta name="claude:search" content="A leaderboard of the most-starred GitHub repositories, with a tab for each category and an analysis view. People pick a category to see its top ten with descriptions, stars and forks, or open the analysis to see how stars change by day, how fast projects grew and how old they are. Dark plum page with large light figures and pink bars.">
+<meta name="description" content="The most-starred GitHub repositories in each category, updated every day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff8fa3' d='m12 2 3.1 6.300 6.900 1-5 4.900 1.200 6.900L12 17.800l-6.200 3.300L7 14.200l-5-4.900 6.900-1z'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--raised:#2a1b31;--line:#46344f;--ink:#fff;--soft:#c9bacf;--rose:#ff8fa3;--up:#4fd1a5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:20px}
+header strong{font:500 20px/1.2 "Inter Tight",Inter,sans-serif}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:16px;margin:0}
+p{margin:0}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+
+.switch{display:flex;padding:4px;border-radius:999px;background:var(--raised)}
+.switch button{min-height:44px;padding:0 20px;border-radius:999px;color:var(--soft)}
+.switch [aria-selected=true],.switch [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.cats{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.cats>div{display:flex;max-width:1240px;margin:auto;padding-inline:max(16px,4vw);gap:4px;overflow-x:auto;scrollbar-width:none}
+.cats button{flex:none;min-height:52px;padding:0 14px;color:var(--soft);border-bottom:3px solid transparent}
+.cats button:hover{color:var(--ink)}
+.cats [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--rose)}
+.cats button:focus-visible{outline-offset:-3px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 48px;padding-block:clamp(28px,5vw,60px)}
+.hero h1{font-size:clamp(32px,4.600vw,52px);overflow-wrap:anywhere;max-width:18ch}
+.hero p{margin-top:14px;max-width:62ch}
+.big{font-size:clamp(56px,10vw,132px);letter-spacing:-.04em;color:var(--rose);font-variant-numeric:tabular-nums}
+
+ol{list-style:none;margin:0 0 56px;padding:0}
+.repo{display:grid;grid-template-columns:44px 48px minmax(0,1fr) 150px;gap:4px 18px;padding-block:20px;border-top:1px solid var(--line)}
+.rank{font:300 34px/48px "Inter Tight",Inter,sans-serif;color:var(--soft)}
+.repo:nth-child(-n+3) .rank{color:var(--rose)}
+.face{position:relative;width:48px;height:48px;border-radius:12px;overflow:hidden;background:var(--raised);display:grid;place-items:center;font-weight:600}
+.face img{position:absolute;inset:0;width:100%;height:100%;background:#fff}
+.repo h2{font:600 18px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
+.repo h2 a{text-decoration:none}.repo h2 a:hover{text-decoration:underline}
+.repo p{max-width:72ch;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px}
+.count{text-align:right;font-variant-numeric:tabular-nums}
+.count b{font:300 28px/1.2 "Inter Tight",Inter,sans-serif;display:block}
+.bar{grid-column:3/-1;height:6px;margin-top:10px;border-radius:3px;background:var(--raised)}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--rose)}
+summary{cursor:pointer;color:var(--soft);font-size:14px;padding-block:6px;width:fit-content}
+summary:hover{color:var(--ink)}
+.up{color:var(--up)}.down{color:var(--rose)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;padding-block:clamp(28px,4vw,48px)}
+.tiles b{display:block;font:300 clamp(34px,4.500vw,52px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+section{padding-block:32px;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.head p{margin-top:8px;max-width:68ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px}
+.controls .switch button{padding:0 14px;font-size:14px}
+.wait{padding:32px;border-radius:16px;background:var(--raised)}
+.wait p{max-width:62ch;margin-top:10px}
+.sparks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 32px}
+.sparks h3{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.sparks h3 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+svg{display:block;width:100%;overflow:visible}
+.sparks svg{height:84px;margin-top:8px;touch-action:pan-y}
+#scatter{height:clamp(320px,42vw,460px)}
+svg text{fill:var(--soft);font-size:13px}
+.grid{stroke:var(--line);stroke-width:1}
+.dot{fill:var(--rose);stroke:var(--bg);stroke-width:2}
+.dot.dim{fill:#6d5a77}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover+.dot,.hit:focus+.dot{stroke:var(--ink)}
+.hit:focus{outline:none}
+.rate{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 70px;gap:14px;align-items:center;padding-block:7px}
+.rate .bar{grid-column:auto;margin:0;height:14px;background:none}
+.rate .bar i{border-radius:0 4px 4px 0}
+.rate span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rate span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px 10px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;z-index:3;pointer-events:none;max-width:260px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#tip b{display:block}
+footer{padding-block:28px 48px;border-top:1px solid var(--line)}
+@media(max-width:680px){
+  header .switch{width:100%}header .switch button{flex:1}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .repo{grid-template-columns:28px 40px minmax(0,1fr);gap:4px 12px}
+  .rank{font-size:26px;line-height:40px}.face{width:40px;height:40px}
+  .count{grid-column:3;text-align:left;display:flex;align-items:baseline;gap:10px}.count b{font-size:24px}
+  .bar{grid-column:1/-1}
+  .rate{grid-template-columns:minmax(0,1fr) 60px}.rate .bar{grid-row:2;grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>GitHub stars leaderboard</strong>
+  <div class="switch" role="tablist" aria-label="View" id="views">
+    <button role="tab" id="view-board" aria-controls="view">Leaderboard</button>
+    <button role="tab" id="view-analysis" aria-controls="view">Analysis</button>
+  </div>
+</header>
+<div class="cats"><div role="tablist" aria-label="Category" id="cats"></div></div>
+<main id="view" role="tabpanel" aria-live="off"><p class="soft" style="padding-block:60px">Loading the latest counts…</p></main>
+<footer class="small soft">
+  <p id="updated"></p>
+  <p>Stars are GitHub's own count and show attention rather than real use. Reading lists, courses and interview guides are left out.</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const DAY = 864e5;
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const num = n => n.toLocaleString('en-US');
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n));
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : num(n);
+const time = date => Date.parse(date + 'T00:00:00Z');
+const day = (date, options = {day: 'numeric', month: 'short', year: 'numeric'}) =>
+  new Date(date).toLocaleDateString('en-GB', {timeZone: 'UTC', ...options});
+const link = name => 'https://github.com/' + name.split('/').map(encodeURIComponent).join('/');
+const trend = n => n > 0 ? 'up' : n < 0 ? 'down' : 'soft';
+
+let board, history, tabs, repos;
+const state = {view: 'board', cat: 'all', metric: 'stars', range: 0};
+
+// --- Data -------------------------------------------------------------------
+
+function prepare() {
+  tabs = [{id: 'all', name: 'All'}, ...board.categories.map(c => ({id: c.id, name: c.name}))];
+  repos = board.categories.flatMap(c => c.repos.map(r => ({
+    ...r, cat: c.id, catName: c.name,
+    perDay: r.stars / Math.max(1, (time(board.date) - time(r.created)) / DAY),
+    change: board.baseline && r.name in board.baseline.stars ? r.stars - board.baseline.stars[r.name] : null,
+  }))).sort((a, b) => b.stars - a.stars);
+}
+
+const inScope = () => state.cat === 'all' ? repos : repos.filter(r => r.cat === state.cat);
+
+// The measured points of one repository within the chosen range. Days without a measurement are left out.
+function series(name) {
+  const values = history.repos[name]?.[state.metric] ?? [];
+  const end = time(history.dates.at(-1));
+  return history.dates
+    .map((date, i) => ({t: time(date), value: values[i]}))
+    .filter(p => p.value != null && (!state.range || p.t >= end - state.range * DAY));
+}
+
+// --- Leaderboard ------------------------------------------------------------
+
+function drawBoard() {
+  const list = inScope(), top = list[0];
+  if (!top) return $('view').innerHTML = '<p class="soft" style="padding-block:60px">No repositories in this category yet.</p>';
+  $('view').innerHTML = `
+    <div class="hero">
+      <div>
+        <h1>${esc(top.name.split('/')[1])} leads ${state.cat === 'all' ? 'all categories' : esc(top.catName)}</h1>
+        <p class="soft">${esc(top.description)}</p>
+      </div>
+      <div><div class="big">${num(top.stars)}</div><p class="soft" style="margin:4px 0 0">stars on GitHub</p></div>
+    </div>
+    <ol>${list.map((r, i) => `
+      <li class="repo">
+        <span class="rank">${i + 1}</span>
+        <span class="face" aria-hidden="true">${esc(r.name[0].toUpperCase())}<img src="https://github.com/${encodeURIComponent(r.name.split('/')[0])}.png?size=96" alt="" loading="lazy"></span>
+        <div>
+          <h2><a href="${esc(link(r.name))}">${esc(r.name)}</a></h2>
+          <p>${esc(r.description)}</p>
+          <div class="meta small soft">
+            ${state.cat === 'all' ? `<span>${esc(r.catName)}</span>` : ''}
+            ${r.language ? `<span>${esc(r.language)}</span>` : ''}
+            ${r.forks == null ? '' : `<span>${num(r.forks)} forks</span>`}
+            <span>Created ${day(time(r.created), {month: 'short', year: 'numeric'})}</span>
+          </div>
+          ${r.readme_excerpt && r.readme_excerpt !== r.description ? `<details><summary>From the README</summary><p class="soft">${esc(r.readme_excerpt)}</p></details>` : ''}
+        </div>
+        <div class="count"><b>${num(r.stars)}</b>${changeLabel(r)}</div>
+        <div class="bar" aria-hidden="true"><i style="width:${r.stars / top.stars * 100}%"></i></div>
+      </li>`).join('')}
+    </ol>`;
+  for (const image of $('view').querySelectorAll('.face img')) image.onerror = () => image.remove();
+}
+
+function changeLabel(r) {
+  if (!board.baseline) return '';
+  const since = `since ${day(time(board.baseline.date), {day: 'numeric', month: 'short'})}`;
+  return r.change == null ? '<span class="small soft">New on the board</span>'
+    : `<span class="small ${trend(r.change)}">${signed(r.change)} <span class="soft">${since}</span></span>`;
+}
+
+// --- Analysis ---------------------------------------------------------------
+
+function drawAnalysis() {
+  const list = inScope();
+  const where = state.cat === 'all' ? 'all categories' : tabs.find(t => t.id === state.cat).name;
+  const tracks = list.map(r => {
+    const points = series(r.name);
+    return {...r, points, moved: points.length > 1 ? points.at(-1).value - points[0].value : null};
+  });
+  const moving = tracks.filter(r => r.moved != null).sort((a, b) => Math.abs(b.moved) - Math.abs(a.moved));
+  const fastest = [...list].sort((a, b) => b.perDay - a.perDay).slice(0, 10);
+  const young = list.filter(r => time(board.date) - time(r.created) < 365 * DAY).length;
+  const net = moving.reduce((sum, r) => sum + r.moved, 0);
+  const choices = (name, options) => `<div class="switch" role="group" aria-label="${name}">${options.map(([value, label]) =>
+    `<button id="${name}-${value}" data-set="${name}" data-value="${value}" aria-pressed="${String(state[name]) === String(value)}">${label}</button>`).join('')}</div>`;
+
+  $('view').innerHTML = `
+    <div class="tiles">
+      <div><b>${short(list.reduce((sum, r) => sum + r.stars, 0))}</b><span class="soft">stars across ${list.length} repositories</span></div>
+      <div><b>${young} of ${list.length}</b><span class="soft">are less than a year old</span></div>
+      ${moving.length ? `
+      <div><b class="${trend(net)}">${signed(net)}</b><span class="soft">${state.metric}, net change in this period</span></div>
+      <div><b>${moving.filter(r => r.moved > 0).length} up, ${moving.filter(r => r.moved < 0).length} down</b><span class="soft">repositories by ${state.metric}</span></div>` : ''}
+    </div>
+
+    <section>
+      <div class="head">
+        <div><h2>What is rising and falling</h2>
+        <p class="soft">Daily counts for ${esc(where)}, biggest change first. Each chart has its own scale.</p></div>
+        <div class="controls">${choices('range', [[7, '7 days'], [30, '30 days'], [0, 'All time']])}${choices('metric', [['stars', 'Stars'], ['forks', 'Forks']])}</div>
+      </div>
+      ${moving.length ? `<div class="sparks">${moving.slice(0, 12).map(r => `
+        <div><h3><span title="${esc(r.name)}">${esc(r.name)}</span><span class="${trend(r.moved)}">${signed(r.moved)}</span></h3>
+        <svg data-spark="${esc(r.name)}" role="img" aria-label="${esc(r.name)}: ${signed(r.moved)} ${state.metric}"></svg></div>`).join('')}</div>`
+      : `<div class="wait"><h3>The first trend needs two days of ${state.metric} counts</h3>
+        <p class="soft">Daily tracking started on ${day(time(history.dates[0]))}. GitHub does not publish past daily counts, so earlier days are not shown. The charts fill in by themselves as the daily update runs.</p></div>`}
+    </section>
+
+    <section>
+      <div class="head"><div><h2>New arrivals against long-running projects</h2>
+      <p class="soft">Each dot is a repository, placed by when it was created and how many stars it has now.${state.cat === 'all' ? '' : ` ${esc(where)} is in pink.`}</p></div></div>
+      <svg id="scatter" role="group" aria-label="Stars by creation date"></svg>
+    </section>
+
+    <section>
+      <div class="head"><div><h2>Fastest growth since launch</h2>
+      <p class="soft">Average stars per day over each project's whole life. Recent growth can be faster or slower.</p></div></div>
+      ${fastest.map(r => `<div class="rate"><span title="${esc(r.name)}">${esc(r.name)}</span><span class="bar" aria-hidden="true"><i style="width:${r.perDay / fastest[0].perDay * 100}%"></i></span><span>${num(Math.round(r.perDay))}</span></div>`).join('')}
+    </section>
+
+    <section><details><summary>Show all the numbers as a table</summary>
+      <div class="scroll"><table><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Change in ${state.metric}</th><th>Stars per day</th><th>Created</th></tr></thead>
+      <tbody>${tracks.map(r => `<tr><td>${esc(r.name)}</td><td>${num(r.stars)}</td><td>${r.forks == null ? '' : num(r.forks)}</td><td>${r.moved == null ? 'Not yet' : signed(r.moved)}</td><td>${num(Math.round(r.perDay))}</td><td>${day(time(r.created))}</td></tr>`).join('')}</tbody></table></div>
+    </details></section>`;
+
+  for (const button of $('view').querySelectorAll('[data-set]')) button.onclick = () => {
+    const {set, value} = button.dataset;
+    state[set] = set === 'range' ? Number(value) : value;
+    draw();
+    $(button.id).focus();
+  };
+  drawCharts();
+}
+
+function drawCharts() {
+  for (const svg of document.querySelectorAll('[data-spark]')) drawSpark(svg, series(svg.dataset.spark));
+  if ($('scatter')) drawScatter($('scatter'));
+}
+
+function drawSpark(svg, points) {
+  const w = svg.clientWidth, h = svg.clientHeight, base = h - 20;
+  const values = points.map(p => p.value), low = Math.min(...values), high = Math.max(...values);
+  const x = p => 5 + (p.t - points[0].t) / (points.at(-1).t - points[0].t) * (w - 10);
+  const y = p => high === low ? base / 2 : base - 5 - (p.value - low) / (high - low) * (base - 10);
+  const colour = values.at(-1) < values[0] ? 'var(--rose)' : 'var(--up)';
+  const label = p => day(p.t, {day: 'numeric', month: 'short'});
+  svg.innerHTML = `
+    <line class="grid" x1="0" x2="${w}" y1="${base}" y2="${base}"/>
+    <polyline fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" points="${points.map(p => `${x(p)},${y(p)}`).join(' ')}"/>
+    <line class="grid" data-hair y1="0" y2="${base}" style="display:none;stroke:var(--soft)"/>
+    <circle data-dot r="4.500" fill="${colour}" stroke="var(--bg)" stroke-width="2" cx="${x(points.at(-1))}" cy="${y(points.at(-1))}"/>
+    <text x="0" y="${h - 3}">${label(points[0])}</text><text x="${w}" y="${h - 3}" text-anchor="end">${label(points.at(-1))}</text>`;
+  const hair = svg.querySelector('[data-hair]'), dot = svg.querySelector('[data-dot]');
+  const mark = p => { dot.setAttribute('cx', x(p)); dot.setAttribute('cy', y(p)); };
+  svg.onpointermove = event => {
+    const at = event.clientX - svg.getBoundingClientRect().left;
+    const p = points.reduce((a, b) => Math.abs(x(b) - at) < Math.abs(x(a) - at) ? b : a);
+    mark(p);
+    hair.style.display = '';
+    hair.setAttribute('x1', x(p)); hair.setAttribute('x2', x(p));
+    showTip(event.clientX, event.clientY, `${num(p.value)} ${state.metric}`, day(p.t));
+  };
+  svg.onpointerleave = () => { hair.style.display = 'none'; mark(points.at(-1)); hideTip(); };
+}
+
+function drawScatter(svg) {
+  const w = svg.clientWidth, h = svg.clientHeight, left = 44, bottom = h - 28;
+  const stars = repos.map(r => r.stars);
+  const start = Math.min(...repos.map(r => time(r.created))), end = time(board.date);
+  const low = Math.log(Math.min(...stars) * .9), high = Math.log(Math.max(...stars) * 1.1);
+  const x = t => left + 10 + (t - start) / (end - start) * (w - left - 20);
+  const y = n => bottom - (Math.log(n) - low) / (high - low) * (bottom - 12);
+  const ticks = [1, 2, 5].flatMap(n => [1e2, 1e3, 1e4, 1e5, 1e6].map(e => n * e)).filter(n => Math.log(n) >= low && Math.log(n) <= high);
+  const first = new Date(start).getUTCFullYear() + 1, last = new Date(end).getUTCFullYear();
+  const step = Math.ceil((last - first + 1) / Math.max(2, Math.floor(w / 80)));
+  const years = Array.from({length: last - first + 1}, (_, i) => last - i).filter((_, i) => i % step === 0);
+  const picked = r => state.cat === 'all' || r.cat === state.cat;
+  const marks = [...repos].sort((a, b) => picked(a) - picked(b));
+  const named = [];
+  for (const r of repos.filter(picked)) {
+    const cx = x(time(r.created)), cy = y(r.stars), text = r.name.split('/')[1], width = text.length * 7.5;
+    const right = cx + 12 + width < w;
+    const box = [right ? cx + 10 : cx - 10 - width, cy - 9, width, 18];
+    const clear = box[0] > left && named.every(n => box[0] > n.box[0] + n.box[2] || n.box[0] > box[0] + box[2] || Math.abs(n.box[1] - box[1]) > 18)
+      && repos.every(o => o === r || !(x(time(o.created)) > box[0] - 7 && x(time(o.created)) < box[0] + box[2] + 7 && Math.abs(y(o.stars) - cy) < 15));
+    if (clear) named.push({box, text, tx: right ? cx + 11 : cx - 11, cy, anchor: right ? 'start' : 'end'});
+    if (named.length === 9) break;
+  }
+  svg.innerHTML = `
+    ${ticks.map(n => `<line class="grid" x1="${left}" x2="${w}" y1="${y(n)}" y2="${y(n)}"/><text x="${left - 8}" y="${y(n) + 4}" text-anchor="end">${short(n)}</text>`).join('')}
+    ${years.map(n => `<text x="${x(Date.UTC(n, 0))}" y="${h - 6}" text-anchor="middle">${n}</text>`).join('')}
+    ${marks.map(r => `<circle class="hit" r="13" tabindex="0" role="img" aria-label="${esc(r.name)}, ${num(r.stars)} stars, created ${day(time(r.created))}" data-name="${esc(r.name)}" cx="${x(time(r.created))}" cy="${y(r.stars)}"/><circle class="dot${picked(r) ? '' : ' dim'}" pointer-events="none" r="6" cx="${x(time(r.created))}" cy="${y(r.stars)}"/>`).join('')}
+    ${named.map(n => `<text x="${n.tx}" y="${n.cy + 4}" text-anchor="${n.anchor}" pointer-events="none" style="fill:var(--ink)">${esc(n.text)}</text>`).join('')}`;
+  for (const hit of svg.querySelectorAll('.hit')) {
+    const r = repos.find(r => r.name === hit.dataset.name);
+    hit.onpointerenter = hit.onfocus = () => {
+      const box = hit.getBoundingClientRect();
+      showTip(box.right, box.top, `${num(r.stars)} stars`, r.name, `Created ${day(time(r.created))}`);
+    };
+    hit.onpointerleave = hit.onblur = hideTip;
+  }
+}
+
+function showTip(x, y, value, ...lines) {
+  const tip = $('tip'), strong = document.createElement('b');
+  strong.textContent = value;
+  tip.replaceChildren(strong, ...lines.map(text => {
+    const line = document.createElement('div');
+    line.textContent = text;
+    return line;
+  }));
+  tip.hidden = false;
+  tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + 'px';
+}
+const hideTip = () => { $('tip').hidden = true; };
+
+// --- Navigation -------------------------------------------------------------
+
+// The address keeps the view: #security is a leaderboard, #analysis-security is its analysis.
+function readHash() {
+  const hash = location.hash.slice(1);
+  state.view = hash.startsWith('analysis-') ? 'analysis' : 'board';
+  const cat = hash.replace(/^analysis-/, '');
+  state.cat = tabs.some(t => t.id === cat) ? cat : 'all';
+  draw();
+}
+
+const go = (view, cat) => { location.hash = (view === 'analysis' ? 'analysis-' : '') + cat; };
+
+function draw() {
+  hideTip();
+  select($('views'), 'view-' + state.view);
+  const tab = select($('cats'), 'cat-' + state.cat);
+  $('cats').scrollLeft = tab.offsetLeft - $('cats').offsetLeft - ($('cats').clientWidth - tab.clientWidth) / 2;
+  $('view').setAttribute('aria-labelledby', `view-${state.view} cat-${state.cat}`);
+  if (state.view === 'analysis') drawAnalysis(); else drawBoard();
+}
+
+function select(list, id) {
+  for (const tab of list.children) {
+    tab.setAttribute('aria-selected', tab.id === id);
+    tab.tabIndex = tab.id === id ? 0 : -1;
+  }
+  return $(id);
+}
+
+function arrowKeys(list) {
+  list.onkeydown = event => {
+    const move = {ArrowRight: 1, ArrowLeft: -1}[event.key];
+    if (!move) return;
+    event.preventDefault();
+    const all = [...list.children];
+    const next = all[(all.indexOf(document.activeElement) + move + all.length) % all.length];
+    next.focus();
+    next.click();
+  };
+}
+
+async function start() {
+  try {
+    [board, history] = await Promise.all(['data/leaderboard.json', 'data/history.json'].map(async url => {
+      const response = await fetch(url, {cache: 'no-cache'});
+      if (!response.ok) throw new Error(`${url}: ${response.status}`);
+      return response.json();
+    }));
+  } catch (error) {
+    console.error(error);
+    $('view').innerHTML = '<p style="padding-block:60px">The counts could not be loaded. Please reload the page.</p>';
+    return;
+  }
+  prepare();
+  $('cats').innerHTML = tabs.map(t => `<button role="tab" id="cat-${esc(t.id)}" aria-controls="view">${esc(t.name)}</button>`).join('');
+  tabs.forEach(t => { $('cat-' + t.id).onclick = () => go(state.view, t.id); });
+  $('view-board').onclick = () => go('board', state.cat);
+  $('view-analysis').onclick = () => go('analysis', state.cat);
+  arrowKeys($('cats'));
+  arrowKeys($('views'));
+  $('updated').textContent = `Updated ${new Date(board.updated_at).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'})} your time. The counts refresh once a day.`;
+  addEventListener('hashchange', readHash);
+  let width = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; drawCharts(); } });
+  readHash();
+}
+start();
+}
+</script>
+</body>
+</html>

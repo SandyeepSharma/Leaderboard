@@ -1,5 +1,6 @@
 {
   "top_n": 10,
+  "tracked_per_category": 30,
   "exclude_topics": ["awesome", "awesome-list", "awesome-lists", "lists", "books", "book", "interview", "interview-questions", "tutorial", "tutorials", "courses", "course", "roadmap", "learning-resources", "cheatsheets", "cheatsheet", "curriculum", "learn-to-code"],
   "exclude_repos": [
     "goldbergyoni/nodebestpractices",
