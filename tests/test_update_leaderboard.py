@@ -22,6 +22,7 @@ def repo(name, stars, *topics):
     return {
         "full_name": name, "stargazers_count": stars, "topics": list(topics),
         "html_url": f"https://github.com/{name}", "language": "Python", "description": "A | B",
+        "created_at": "2024-03-09T10:00:00Z",
     }
 
 
@@ -105,7 +106,7 @@ class BoardTest(unittest.TestCase):
         second = self.build(110, first, 2)
         rerun = self.build(115, second, 2)
         self.assertEqual(rerun["baseline"], {"date": "2026-01-01", "stars": {"a/a": 100}})
-        self.assertIn("| +15 |", lb.render(rerun))
+        self.assertIn("| 115 | +15 | Mar 2024 | A \\| B |", lb.render(rerun))
 
     def test_rerun_on_the_first_day(self):
         self.assertIsNone(self.build(101, self.build(100, {}, 1), 1)["baseline"])

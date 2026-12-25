@@ -248,6 +248,7 @@ def build_board(ranked, config, previous, now):
             "name": name,
             "url": repo["html_url"],
             "stars": repo["stargazers_count"],
+            "created": repo["created_at"][:10],
             "language": repo["language"],
             "description": " ".join((repo["description"] or "").split()),
             "readme_excerpt": old_repos.get(name, {}).get("readme_excerpt", "") if readme is None else excerpt(readme, name.split("/")[1]),
@@ -299,9 +300,12 @@ def render(board):
     for category in board["categories"]:
         lines += ["", f'<a id="{category["id"]}"></a>', "", f"## {category['name']}", ""]
         if baseline:
-            lines += [f"| # | Repository | Stars | Since {baseline['date']} | What it is |", "| ---: | --- | ---: | ---: | --- |"]
+            lines += [
+                f"| # | Repository | Stars | Since {baseline['date']} | Created | What it is |",
+                "| ---: | --- | ---: | ---: | --- | --- |",
+            ]
         else:
-            lines += ["| # | Repository | Stars | What it is |", "| ---: | --- | ---: | --- |"]
+            lines += ["| # | Repository | Stars | Created | What it is |", "| ---: | --- | ---: | --- | --- |"]
         for repo in category["repos"]:
             about = escape(shorten(repo["description"]))
             if repo["readme_excerpt"] and repo["readme_excerpt"] != repo["description"]:
@@ -311,7 +315,8 @@ def render(board):
             cells = [str(repo["rank"]), f"[{escape(repo['name'])}]({repo['url']}){language}", f"{repo['stars']:,}"]
             if baseline:
                 cells.append(change(repo, baseline))
-            lines.append("| " + " | ".join(cells + [about]) + " |")
+            created = datetime.fromisoformat(repo["created"]).strftime("%b %Y")
+            lines.append("| " + " | ".join(cells + [created, about]) + " |")
 
     lines += [
         "",
@@ -324,6 +329,9 @@ def render(board):
         "Each repository appears once, in the category that shares the most topics with it. "
         "Reading lists, courses and interview guides are left out. A repository whose owner set no topics "
         "appears only if it is listed by hand.",
+        "",
+        "Stars are GitHub's own count. They show attention rather than real use, so check the Created column: "
+        "a young repository with many stars has gone viral recently.",
         "",
         "To change what is shown, edit [categories.json](categories.json). For each category, `topics` are the GitHub "
         "topics to search and `include` lists repositories to place there by hand. `exclude_topics` and `exclude_repos` "

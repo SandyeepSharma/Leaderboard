@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T23:18:55Z",
+  "updated_at": "2026-12-25T23:22:11Z",
   "baseline": null,
   "categories": [
     {
@@ -11,7 +11,8 @@
           "rank": 1,
           "name": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
-          "stars": 396808,
+          "stars": 396809,
+          "created": "2025-11-24",
           "language": "TypeScript",
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
           "readme_excerpt": "OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux."
@@ -20,7 +21,8 @@
           "rank": 2,
           "name": "mattpocock/skills",
           "url": "https://github.com/mattpocock/skills",
-          "stars": 357498,
+          "stars": 357500,
+          "created": "2026-02-03",
           "language": "Shell",
           "description": "Skills for Real Engineers. Straight from my .agents directory.",
           "readme_excerpt": "My agent skills that I use every day to do real engineering - not vibe coding."
@@ -30,6 +32,7 @@
           "name": "obra/superpowers",
           "url": "https://github.com/obra/superpowers",
           "stars": 343722,
+          "created": "2025-10-09",
           "language": "Shell",
           "description": "An agentic skills framework & software development methodology that works.",
           "readme_excerpt": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them."
@@ -38,7 +41,8 @@
           "rank": 4,
           "name": "affaan-m/ECC",
           "url": "https://github.com/affaan-m/ECC",
-          "stars": 328899,
+          "stars": 328902,
+          "created": "2026-01-18",
           "language": "JavaScript",
           "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
           "readme_excerpt": ""
@@ -47,7 +51,8 @@
           "rank": 5,
           "name": "deepseek-ai/deepseek-harness",
           "url": "https://github.com/deepseek-ai/deepseek-harness",
-          "stars": 300337,
+          "stars": 300338,
+          "created": "2026-08-13",
           "language": "TypeScript",
           "description": "DeepSeek Harness: Everything is a Plugin.",
           "readme_excerpt": "DeepSeek Harness (dsh) is an open-source agent harness developed by DeepSeek AI."
@@ -56,7 +61,8 @@
           "rank": 6,
           "name": "NousResearch/hermes-agent",
           "url": "https://github.com/NousResearch/hermes-agent",
-          "stars": 276221,
+          "stars": 276222,
+          "created": "2025-07-22",
           "language": "Python",
           "description": "The agent that grows with you",
           "readme_excerpt": "Hermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone."
@@ -65,7 +71,8 @@
           "rank": 7,
           "name": "multica-ai/andrej-karpathy-skills",
           "url": "https://github.com/multica-ai/andrej-karpathy-skills",
-          "stars": 243179,
+          "stars": 243180,
+          "created": "2026-01-27",
           "language": null,
           "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
           "readme_excerpt": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls."
@@ -75,6 +82,7 @@
           "name": "firecrawl/firecrawl",
           "url": "https://github.com/firecrawl/firecrawl",
           "stars": 224008,
+          "created": "2024-04-15",
           "language": "TypeScript",
           "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
           "readme_excerpt": "Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it."
@@ -83,7 +91,8 @@
           "rank": 9,
           "name": "DietrichGebert/ponytail",
           "url": "https://github.com/DietrichGebert/ponytail",
-          "stars": 219709,
+          "stars": 219712,
+          "created": "2026-06-12",
           "language": "JavaScript",
           "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
           "readme_excerpt": "And yet: 98% of risky logic ships with a test. Without Ponytail: 68%."
@@ -93,6 +102,7 @@
           "name": "n8n-io/n8n",
           "url": "https://github.com/n8n-io/n8n",
           "stars": 215546,
+          "created": "2019-06-22",
           "language": "TypeScript",
           "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
           "readme_excerpt": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production."
@@ -108,6 +118,7 @@
           "name": "react/react",
           "url": "https://github.com/react/react",
           "stars": 251595,
+          "created": "2013-05-24",
           "language": "JavaScript",
           "description": "The library for web and native user interfaces.",
           "readme_excerpt": ""
@@ -117,6 +128,7 @@
           "name": "vuejs/vue",
           "url": "https://github.com/vuejs/vue",
           "stars": 210486,
+          "created": "2013-07-29",
           "language": "TypeScript",
           "description": "This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core",
           "readme_excerpt": "Vue (pronounced /vjuː/, like view) is a progressive framework for building user interfaces. It is designed from the ground up to be incrementally adoptable, and can easily scale between a library and a framework depending on different use cases."
@@ -126,6 +138,7 @@
           "name": "twbs/bootstrap",
           "url": "https://github.com/twbs/bootstrap",
           "stars": 175670,
+          "created": "2011-07-29",
           "language": "JavaScript",
           "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
           "readme_excerpt": "Sleek, intuitive, and powerful front-end framework for faster and easier web development."
@@ -135,6 +148,7 @@
           "name": "vercel/next.js",
           "url": "https://github.com/vercel/next.js",
           "stars": 144051,
+          "created": "2016-10-05",
           "language": "JavaScript",
           "description": "The React Framework",
           "readme_excerpt": ""
@@ -143,7 +157,8 @@
           "rank": 5,
           "name": "electron/electron",
           "url": "https://github.com/electron/electron",
-          "stars": 124639,
+          "stars": 124640,
+          "created": "2013-04-12",
           "language": "C++",
           "description": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS",
           "readme_excerpt": "The Electron framework lets you write cross-platform desktop applications using JavaScript, HTML and CSS. It is based on Node.js and Chromium and is used by the Visual Studio Code and many other apps."
@@ -153,6 +168,7 @@
           "name": "nodejs/node",
           "url": "https://github.com/nodejs/node",
           "stars": 122633,
+          "created": "2014-11-26",
           "language": "JavaScript",
           "description": "Node.js JavaScript runtime ✨🐢🚀✨",
           "readme_excerpt": "Node.js is an open-source, cross-platform JavaScript runtime environment."
@@ -162,6 +178,7 @@
           "name": "axios/axios",
           "url": "https://github.com/axios/axios",
           "stars": 109576,
+          "created": "2014-08-18",
           "language": "JavaScript",
           "description": "Promise based HTTP client for the browser and node.js",
           "readme_excerpt": ""
@@ -171,6 +188,7 @@
           "name": "denoland/deno",
           "url": "https://github.com/denoland/deno",
           "stars": 109091,
+          "created": "2018-05-15",
           "language": "Rust",
           "description": "A modern runtime for JavaScript and TypeScript.",
           "readme_excerpt": "Deno (/ˈdiːnoʊ/, pronounced dee-no) is a JavaScript, TypeScript, and WebAssembly runtime with secure defaults and a great developer experience. It's built on V8, Rust, and Tokio."
@@ -180,6 +198,7 @@
           "name": "fastapi/fastapi",
           "url": "https://github.com/fastapi/fastapi",
           "stars": 105667,
+          "created": "2018-12-08",
           "language": "Python",
           "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
           "readme_excerpt": "FastAPI is a modern, fast (high-performance), web framework for building APIs with Python based on standard Python type hints."
@@ -189,6 +208,7 @@
           "name": "react/create-react-app",
           "url": "https://github.com/react/create-react-app",
           "stars": 103177,
+          "created": "2016-07-17",
           "language": "JavaScript",
           "description": "Set up a modern web app by running one command.",
           "readme_excerpt": ""
@@ -204,6 +224,7 @@
           "name": "flutter/flutter",
           "url": "https://github.com/flutter/flutter",
           "stars": 181787,
+          "created": "2015-03-06",
           "language": "Dart",
           "description": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
           "readme_excerpt": "Flutter is Google's SDK for crafting beautiful, fast user experiences for mobile, web, and desktop from a single codebase. Flutter works with existing code, is used by developers and organizations around the world, and is free and open source."
@@ -213,6 +234,7 @@
           "name": "Genymobile/scrcpy",
           "url": "https://github.com/Genymobile/scrcpy",
           "stars": 159164,
+          "created": "2017-11-21",
           "language": "C",
           "description": "Display and control your Android device",
           "readme_excerpt": "This application mirrors Android devices (video and audio) connected via USB or TCP/IP and allows control using the computer's keyboard and mouse. It does not require root access or an app installed on the device. It works on Linux, Windows, and macOS."
@@ -221,7 +243,8 @@
           "rank": 3,
           "name": "rustdesk/rustdesk",
           "url": "https://github.com/rustdesk/rustdesk",
-          "stars": 137586,
+          "stars": 137587,
+          "created": "2020-09-28",
           "language": "Rust",
           "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
           "readme_excerpt": "Yet another remote desktop solution, written in Rust. Works out of the box with no configuration required. You have full control of your data, with no concerns about security. You can use our rendezvous/relay server, set up your own, or write your own rendezvous/relay server."
@@ -231,6 +254,7 @@
           "name": "react/react-native",
           "url": "https://github.com/react/react-native",
           "stars": 127239,
+          "created": "2015-01-09",
           "language": "C++",
           "description": "A framework for building native applications using React",
           "readme_excerpt": "React Native lets you build native apps using React. Written in JavaScript, rendered with native code."
@@ -240,6 +264,7 @@
           "name": "tauri-apps/tauri",
           "url": "https://github.com/tauri-apps/tauri",
           "stars": 114175,
+          "created": "2019-07-13",
           "language": "Rust",
           "description": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
           "readme_excerpt": "Tauri is a framework for building tiny, blazingly fast binaries for all major operating systems. Developers can integrate any front-end framework that compiles to HTML, JS and CSS for building their user interface."
@@ -249,6 +274,7 @@
           "name": "localsend/localsend",
           "url": "https://github.com/localsend/localsend",
           "stars": 106283,
+          "created": "2022-12-16",
           "language": "Dart",
           "description": "An open-source cross-platform alternative to AirDrop",
           "readme_excerpt": "LocalSend is a free, open-source app that allows you to securely share files and messages with nearby devices over your local network without needing an internet connection."
@@ -258,6 +284,7 @@
           "name": "2dust/v2rayNG",
           "url": "https://github.com/2dust/v2rayNG",
           "stars": 68501,
+          "created": "2019-05-15",
           "language": "Kotlin",
           "description": "A V2Ray client for Android, support Xray core and v2fly core",
           "readme_excerpt": ""
@@ -266,7 +293,8 @@
           "rank": 8,
           "name": "termux/termux-app",
           "url": "https://github.com/termux/termux-app",
-          "stars": 67883,
+          "stars": 67884,
+          "created": "2015-10-23",
           "language": "Java",
           "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
           "readme_excerpt": "Termux is an Android terminal application and Linux environment."
@@ -276,6 +304,7 @@
           "name": "laurent22/joplin",
           "url": "https://github.com/laurent22/joplin",
           "stars": 57819,
+          "created": "2017-01-16",
           "language": "TypeScript",
           "description": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
           "readme_excerpt": "Joplin is a free, open source note taking and to-do application, which can handle a large number of notes organised into notebooks. The notes are searchable, can be copied, tagged and modified either from the applications directly or from your own text editor."
@@ -285,6 +314,7 @@
           "name": "google/material-design-icons",
           "url": "https://github.com/google/material-design-icons",
           "stars": 54580,
+          "created": "2014-10-08",
           "language": null,
           "description": "Material Design icons by Google (Material Symbols)",
           "readme_excerpt": ""
@@ -300,6 +330,7 @@
           "name": "kubernetes/kubernetes",
           "url": "https://github.com/kubernetes/kubernetes",
           "stars": 127851,
+          "created": "2014-06-06",
           "language": "Go",
           "description": "Production-Grade Container Scheduling and Management",
           "readme_excerpt": "Kubernetes, also known as K8s, is an open source system for managing containerized applications across multiple hosts. It provides basic mechanisms for the deployment, maintenance, and scaling of applications."
@@ -309,6 +340,7 @@
           "name": "louislam/uptime-kuma",
           "url": "https://github.com/louislam/uptime-kuma",
           "stars": 95925,
+          "created": "2021-07-03",
           "language": "JavaScript",
           "description": "A fancy self-hosted monitoring tool",
           "readme_excerpt": ""
@@ -318,6 +350,7 @@
           "name": "netdata/netdata",
           "url": "https://github.com/netdata/netdata",
           "stars": 82038,
+          "created": "2013-06-17",
           "language": "Go",
           "description": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations",
           "readme_excerpt": "Netdata is an open-source, real-time infrastructure monitoring platform. Monitor, detect, and act across your entire infrastructure."
@@ -327,6 +360,7 @@
           "name": "grafana/grafana",
           "url": "https://github.com/grafana/grafana",
           "stars": 78579,
+          "created": "2013-12-11",
           "language": "Go",
           "description": "The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more.",
           "readme_excerpt": "Grafana allows you to query, visualize, alert on and understand your metrics no matter where they are stored."
@@ -336,6 +370,7 @@
           "name": "nektos/act",
           "url": "https://github.com/nektos/act",
           "stars": 73008,
+          "created": "2019-01-02",
           "language": "Go",
           "description": "Run your GitHub Actions locally 🚀",
           "readme_excerpt": "Run your GitHub Actions locally! Why would you want to do this?"
@@ -345,6 +380,7 @@
           "name": "moby/moby",
           "url": "https://github.com/moby/moby",
           "stars": 72495,
+          "created": "2013-01-18",
           "language": "Go",
           "description": "The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems",
           "readme_excerpt": "Moby is an open-source project created by Docker to enable and accelerate software containerization."
@@ -354,6 +390,7 @@
           "name": "ansible/ansible",
           "url": "https://github.com/ansible/ansible",
           "stars": 72067,
+          "created": "2012-03-06",
           "language": "Python",
           "description": "Ansible is a radically simple IT automation platform that makes your applications and systems easier to deploy and maintain. Automate everything from code deployment to network configuration to cloud management, in a language that approaches plain English, using SSH, with no agents to install on remote systems. https://docs.ansible.com.",
           "readme_excerpt": "Ansible is a radically simple IT automation system. It handles configuration management, application deployment, cloud provisioning, ad-hoc task execution, network automation, and multi-node orchestration."
@@ -363,6 +400,7 @@
           "name": "coollabsio/coolify",
           "url": "https://github.com/coollabsio/coolify",
           "stars": 68674,
+          "created": "2021-01-25",
           "language": "PHP",
           "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
           "readme_excerpt": "Coolify is an open-source, self-hostable platform for deploying any application, database, or service on your own servers. It is an alternative to Heroku, Netlify, and Vercel."
@@ -372,6 +410,7 @@
           "name": "prometheus/prometheus",
           "url": "https://github.com/prometheus/prometheus",
           "stars": 68443,
+          "created": "2012-11-24",
           "language": "Go",
           "description": "The Prometheus monitoring system and time series database.",
           "readme_excerpt": "Prometheus, a Cloud Native Computing Foundation project, is a systems and service monitoring system. It collects metrics from configured targets at given intervals, evaluates rule expressions, displays the results, and can trigger alerts when specified conditions are observed."
@@ -381,6 +420,7 @@
           "name": "traefik/traefik",
           "url": "https://github.com/traefik/traefik",
           "stars": 66180,
+          "created": "2015-09-13",
           "language": "Go",
           "description": "The Cloud Native Application Proxy",
           "readme_excerpt": "Traefik (pronounced traffic) is a modern HTTP reverse proxy and load balancer that makes deploying microservices easy."
@@ -396,6 +436,7 @@
           "name": "supabase/supabase",
           "url": "https://github.com/supabase/supabase",
           "stars": 116366,
+          "created": "2019-10-12",
           "language": "TypeScript",
           "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
           "readme_excerpt": "Supabase is the Postgres development platform. We're building the features of Firebase using enterprise-grade open source tools."
@@ -405,6 +446,7 @@
           "name": "d3/d3",
           "url": "https://github.com/d3/d3",
           "stars": 114265,
+          "created": "2010-09-27",
           "language": "Shell",
           "description": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:",
           "readme_excerpt": "D3 (or D3.js) is a free, open-source JavaScript library for visualizing data. Its low-level approach built on web standards offers unparalleled flexibility in authoring dynamic, data-driven graphics."
@@ -414,6 +456,7 @@
           "name": "elastic/elasticsearch",
           "url": "https://github.com/elastic/elasticsearch",
           "stars": 79598,
+          "created": "2010-02-08",
           "language": "Java",
           "description": "Free and Open Source, Distributed, RESTful Search Engine",
           "readme_excerpt": ""
@@ -423,6 +466,7 @@
           "name": "redis/redis",
           "url": "https://github.com/redis/redis",
           "stars": 78063,
+          "created": "2009-03-21",
           "language": "C",
           "description": "For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine.",
           "readme_excerpt": "Redis is a popular choice for developers worldwide due to its combination of speed, flexibility, and rich feature set."
@@ -432,6 +476,7 @@
           "name": "apache/superset",
           "url": "https://github.com/apache/superset",
           "stars": 76126,
+          "created": "2015-07-21",
           "language": "Python",
           "description": "Apache Superset is a Data Visualization and Data Exploration Platform",
           "readme_excerpt": "Superset is a modern data exploration and data visualization platform. Superset can replace or augment proprietary business intelligence tools for many teams. Superset integrates well with a variety of data sources."
@@ -441,6 +486,7 @@
           "name": "apache/echarts",
           "url": "https://github.com/apache/echarts",
           "stars": 68043,
+          "created": "2013-04-03",
           "language": "TypeScript",
           "description": "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
           "readme_excerpt": "Apache ECharts is a free, powerful charting and visualization library offering easy ways to add intuitive, interactive, and highly customizable charts to your commercial products."
@@ -450,6 +496,7 @@
           "name": "meilisearch/meilisearch",
           "url": "https://github.com/meilisearch/meilisearch",
           "stars": 60324,
+          "created": "2018-04-23",
           "language": "Rust",
           "description": "A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.",
           "readme_excerpt": "Meilisearch is a search engine for fast, relevant full-text, semantic, and hybrid search. The easiest way to get started and run it in production is Meilisearch Cloud: create a project and run your first search in minutes, with no servers to deploy, upgrade, or maintain."
@@ -459,6 +506,7 @@
           "name": "ClickHouse/ClickHouse",
           "url": "https://github.com/ClickHouse/ClickHouse",
           "stars": 51770,
+          "created": "2016-06-02",
           "language": "C++",
           "description": "ClickHouse® is a real-time analytics database management system",
           "readme_excerpt": ""
@@ -468,6 +516,7 @@
           "name": "metabase/metabase",
           "url": "https://github.com/metabase/metabase",
           "stars": 51121,
+          "created": "2015-02-02",
           "language": "Clojure",
           "description": "The easy-to-use open source Business Intelligence and Embedded Analytics tool that lets everyone work with data :bar_chart:",
           "readme_excerpt": "Metabase is the easy, open-source way for everyone in your company to ask questions and learn from data."
@@ -477,6 +526,7 @@
           "name": "pandas-dev/pandas",
           "url": "https://github.com/pandas-dev/pandas",
           "stars": 50933,
+          "created": "2010-08-24",
           "language": "Python",
           "description": "Flexible and powerful data analysis / manipulation library for Python, providing labeled data structures similar to R data.frame objects, statistical functions, and much more",
           "readme_excerpt": "pandas is an open-source Python library for working with structured data, such as tables and time series. See the package overview for its main features."
@@ -492,6 +542,7 @@
           "name": "morluto/rea",
           "url": "https://github.com/morluto/rea",
           "stars": 510807,
+          "created": "2026-04-14",
           "language": "TypeScript",
           "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
           "readme_excerpt": "REA lets your coding agent inspect software locally when you have the built artifact or a recording. It returns evidence such as functions, module relationships, or network requests, along with the limits of what it examined."
@@ -501,6 +552,7 @@
           "name": "sherlock-project/sherlock",
           "url": "https://github.com/sherlock-project/sherlock",
           "stars": 124272,
+          "created": "2018-12-24",
           "language": "Python",
           "description": "Hunt down social media accounts by username across social networks",
           "readme_excerpt": ""
@@ -510,6 +562,7 @@
           "name": "NationalSecurityAgency/ghidra",
           "url": "https://github.com/NationalSecurityAgency/ghidra",
           "stars": 104010,
+          "created": "2019-03-01",
           "language": "Java",
           "description": "Ghidra is a software reverse engineering (SRE) framework",
           "readme_excerpt": "In support of NSA's Cybersecurity mission, Ghidra was built to solve scaling and teaming problems on complex SRE efforts, and to provide a customizable and extensible SRE research platform."
@@ -519,6 +572,7 @@
           "name": "cloudflare/security-audit-skill",
           "url": "https://github.com/cloudflare/security-audit-skill",
           "stars": 90241,
+          "created": "2026-06-18",
           "language": "JavaScript",
           "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
           "readme_excerpt": "A coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox."
@@ -528,6 +582,7 @@
           "name": "Z4nzu/hackingtool",
           "url": "https://github.com/Z4nzu/hackingtool",
           "stars": 82920,
+          "created": "2020-04-11",
           "language": "Python",
           "description": "ALL IN ONE Hacking Tool For Hackers",
           "readme_excerpt": "219 curated tools across 21 categories — recon, OSINT, web, wireless, phishing, forensics, post-exploitation and more — with an AI layer that turns plain English into the right tool and the exact command."
@@ -537,6 +592,7 @@
           "name": "usestrix/strix",
           "url": "https://github.com/usestrix/strix",
           "stars": 82184,
+          "created": "2025-08-05",
           "language": "Python",
           "description": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
           "readme_excerpt": "Strix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept."
@@ -546,6 +602,7 @@
           "name": "danielmiessler/SecLists",
           "url": "https://github.com/danielmiessler/SecLists",
           "stars": 75535,
+          "created": "2012-02-19",
           "language": "PHP",
           "description": "SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, passwords, URLs, sensitive data patterns, fuzzing payloads, web shells, and many more.",
           "readme_excerpt": "SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, passwords, URLs, sensitive data patterns, fuzzing payloads, web shells, and many more."
@@ -555,6 +612,7 @@
           "name": "dani-garcia/vaultwarden",
           "url": "https://github.com/dani-garcia/vaultwarden",
           "stars": 73301,
+          "created": "2018-02-17",
           "language": "Rust",
           "description": "Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs",
           "readme_excerpt": "An alternative server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients disclaimer, perfect for self-hosted deployment where running the official resource-heavy service might not be ideal."
@@ -564,6 +622,7 @@
           "name": "FiloSottile/mkcert",
           "url": "https://github.com/FiloSottile/mkcert",
           "stars": 60078,
+          "created": "2018-06-25",
           "language": "Go",
           "description": "A simple zero-config tool to make locally trusted development certificates with any names you'd like.",
           "readme_excerpt": "mkcert is a simple tool for making locally-trusted development certificates. It requires no configuration."
@@ -573,6 +632,7 @@
           "name": "WerWolv/ImHex",
           "url": "https://github.com/WerWolv/ImHex",
           "stars": 56454,
+          "created": "2020-11-10",
           "language": "C++",
           "description": "🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM.",
           "readme_excerpt": ""
@@ -587,7 +647,8 @@
           "rank": 1,
           "name": "anomalyco/opencode",
           "url": "https://github.com/anomalyco/opencode",
-          "stars": 236329,
+          "stars": 236330,
+          "created": "2025-04-30",
           "language": "Rust",
           "description": "The open source coding agent.",
           "readme_excerpt": "OpenCode includes two built-in agents you can switch between with the Tab key."
@@ -596,7 +657,8 @@
           "rank": 2,
           "name": "stablyai/orca",
           "url": "https://github.com/stablyai/orca",
-          "stars": 213304,
+          "stars": 213306,
+          "created": "2026-03-17",
           "language": "TypeScript",
           "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
           "readme_excerpt": ""
@@ -606,6 +668,7 @@
           "name": "microsoft/vscode",
           "url": "https://github.com/microsoft/vscode",
           "stars": 194659,
+          "created": "2015-09-03",
           "language": "TypeScript",
           "description": "Visual Studio Code",
           "readme_excerpt": ""
@@ -615,6 +678,7 @@
           "name": "ultraworkers/claw-code",
           "url": "https://github.com/ultraworkers/claw-code",
           "stars": 194083,
+          "created": "2026-03-31",
           "language": "Rust",
           "description": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
           "readme_excerpt": "Claw Code is the public Rust implementation of the claw CLI agent harness. The canonical implementation lives in rust/, and the current source of truth for this repository is ultraworkers/claw-code."
@@ -624,6 +688,7 @@
           "name": "ohmyzsh/ohmyzsh",
           "url": "https://github.com/ohmyzsh/ohmyzsh",
           "stars": 191614,
+          "created": "2009-08-28",
           "language": "Shell",
           "description": "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.",
           "readme_excerpt": "Oh My Zsh is an open source, community-driven framework for managing your zsh configuration."
@@ -633,6 +698,7 @@
           "name": "anthropics/claude-code",
           "url": "https://github.com/anthropics/claude-code",
           "stars": 160450,
+          "created": "2025-02-22",
           "language": "TypeScript",
           "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
           "readme_excerpt": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows -- all through natural language commands."
@@ -642,6 +708,7 @@
           "name": "github/spec-kit",
           "url": "https://github.com/github/spec-kit",
           "stars": 156964,
+          "created": "2025-08-21",
           "language": "Python",
           "description": "💫 Toolkit to help you get started with SDD or any other process!",
           "readme_excerpt": "Spec Kit is an open source toolkit that gives AI coding agents structured processes, reusable templates, and documented outcomes. Start with a ready-made process, customize it, or bring your own."
@@ -651,6 +718,7 @@
           "name": "openai/codex",
           "url": "https://github.com/openai/codex",
           "stars": 140053,
+          "created": "2025-04-13",
           "language": "Rust",
           "description": "Coding agent that runs in your terminal",
           "readme_excerpt": "Codex CLI is a coding agent from OpenAI that runs locally on your computer."
@@ -660,6 +728,7 @@
           "name": "microsoft/terminal",
           "url": "https://github.com/microsoft/terminal",
           "stars": 105774,
+          "created": "2017-08-11",
           "language": "C++",
           "description": "The new Windows Terminal and the original Windows console host, all in the same place!",
           "readme_excerpt": ""
@@ -669,6 +738,7 @@
           "name": "neovim/neovim",
           "url": "https://github.com/neovim/neovim",
           "stars": 104525,
+          "created": "2014-01-31",
           "language": "Vim Script",
           "description": "Vim-fork focused on extensibility and usability",
           "readme_excerpt": "See :help nvim-features for the full list, and :help news for noteworthy changes in the latest version!"
