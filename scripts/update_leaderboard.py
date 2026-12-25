@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the daily leaderboard of the most-starred GitHub repositories by category.
 
-Reads categories.json, writes data/leaderboard.json and README.md.
+Reads categories.json, writes data/leaderboard.json, data/history.json and README.md.
+The web page in site/ shows the two data files.
 Uses only the standard library. Set GITHUB_TOKEN to get the higher API limits.
 Nothing is written unless every search succeeds, so a bad day keeps the old board.
 """
@@ -22,9 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "categories.json"
 DATA = ROOT / "data" / "leaderboard.json"
+HISTORY = ROOT / "data" / "history.json"
 README = ROOT / "README.md"
 
-SEARCH_URL = "https://api.github.com/search/repositories"
+API_URL = "https://api.github.com"
+PAGE_URL = "https://sandyeepsharma.github.io/Leaderboard/"
 RAW_URL = "https://raw.githubusercontent.com"
 README_NAMES = ("README.md", "readme.md", "README.rst", "README", "Readme.md", ".github/README.md", "docs/README.md")
 EXCERPT_LENGTH = 280
@@ -36,17 +39,22 @@ NOISE = re.compile(
     r"\b(install(ing|ation)?|download|sponsors?|sponsorship|sponsoring|donat\w+|discord|product hunt|licen[sc]ed?|signed|"
     r"live demo|for free|documentation|docs|questions? or|please|see the|from source|this (guide|document|repository))\b", re.I)
 ATTEMPTS = 4
+HISTORY_DAYS = 400
 
 
 # --- GitHub -----------------------------------------------------------------
 
-def search(query):
-    """Return the 100 most-starred repositories that match a search query."""
-    params = urllib.parse.urlencode({"q": query, "sort": "stars", "order": "desc", "per_page": 100})
+def api_request(path):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "stars-leaderboard"}
     if token := os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {token}"
-    request = urllib.request.Request(f"{SEARCH_URL}?{params}", headers=headers)
+    return urllib.request.Request(f"{API_URL}/{path}", headers=headers)
+
+
+def search(query):
+    """Return the 100 most-starred repositories that match a search query."""
+    params = urllib.parse.urlencode({"q": query, "sort": "stars", "order": "desc", "per_page": 100})
+    request = api_request(f"search/repositories?{params}")
 
     problem = None
     for attempt in range(ATTEMPTS):
@@ -77,6 +85,31 @@ def rate_limit_wait(headers):
     if headers.get("X-RateLimit-Remaining") == "0":
         return min(max(int(headers["X-RateLimit-Reset"]) - time.time(), 0) + 1, 90)
     return 60
+
+
+def fetch_health(full_name):
+    """Return the latest release date and the number of contributors.
+
+    A repository without releases gets None for the date. A value that could not be read is left out.
+    """
+    health = {}
+    try:
+        with urllib.request.urlopen(api_request(f"repos/{full_name}/releases/latest"), timeout=30) as response:
+            health["last_release"] = json.load(response)["published_at"][:10]
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            health["last_release"] = None
+    except OSError:
+        pass
+    try:
+        # With one contributor per page, the number of the last page is the number of contributors.
+        path = f"repos/{full_name}/contributors?per_page=1&anon=true"
+        with urllib.request.urlopen(api_request(path), timeout=30) as response:
+            last = re.search(r'[?&]page=(\d+)[^>]*>; rel="last"', response.headers.get("Link") or "")
+            health["contributors"] = int(last[1]) if last else len(json.load(response))
+    except (OSError, ValueError):
+        pass  # GitHub refuses to count the contributors of very large repositories.
+    return health
 
 
 def fetch_readme(full_name):
@@ -133,8 +166,8 @@ def choose_category(repo, categories):
     return best if scores[best] else None
 
 
-def rank(pool, config):
-    """Return {category id: its top repositories, most stars first}."""
+def rank(pool, config, size):
+    """Return {category id: its top repositories, most stars first}, with at most `size` in each."""
     excluded_topics = set(config["exclude_topics"])
     excluded_repos = {name.lower() for name in config["exclude_repos"]}
     included = {name.lower() for category in config["categories"] for name in category["include"]}
@@ -146,7 +179,7 @@ def rank(pool, config):
         if name not in included and excluded_topics & set(repo["topics"]):
             continue
         category = choose_category(repo, config["categories"])
-        if category and len(ranked[category]) < config["top_n"]:
+        if category and len(ranked[category]) < size:
             ranked[category].append(repo)
     return ranked
 
@@ -225,8 +258,13 @@ def shorten(text, limit=EXCERPT_LENGTH):
 
 # --- Output -----------------------------------------------------------------
 
-def build_board(ranked, config, previous, now):
-    """Combine today's ranking with the last snapshot from an earlier day."""
+def build_board(tracked, config, previous, now):
+    """Combine today's ranking with the last snapshot from an earlier day.
+
+    The first top_n repositories of each category are on the board. The rest are only followed,
+    so that the page can show the ones that rise fast before they reach the board.
+    """
+    ranked = {category: repos[:config["top_n"]] for category, repos in tracked.items()}
     today = now.strftime("%Y-%m-%d")
     old_repos = {repo["name"]: repo for category in previous.get("categories", []) for repo in category["repos"]}
     if previous.get("date") == today:
@@ -238,20 +276,35 @@ def build_board(ranked, config, previous, now):
 
     repos = [repo for group in ranked.values() for repo in group]
     with ThreadPoolExecutor(max_workers=8) as executor:
-        readmes = dict(zip((r["full_name"] for r in repos), executor.map(fetch_readme, (r["full_name"] for r in repos))))
+        names = [repo["full_name"] for repo in repos]
+        readmes = dict(zip(names, executor.map(fetch_readme, names)))
+        health = dict(zip(names, executor.map(fetch_health, names)))
+
+    def summary(repo):
+        return {
+            "name": repo["full_name"],
+            "stars": repo["stargazers_count"],
+            "forks": repo["forks_count"],
+            "created": repo["created_at"][:10],
+            "language": repo["language"],
+            "description": " ".join((repo["description"] or "").split()),
+        }
 
     def entry(position, repo):
         name = repo["full_name"]
         readme = readmes[name]
+        old = old_repos.get(name, {})
         return {
             "rank": position,
-            "name": name,
             "url": repo["html_url"],
-            "stars": repo["stargazers_count"],
-            "created": repo["created_at"][:10],
-            "language": repo["language"],
-            "description": " ".join((repo["description"] or "").split()),
-            "readme_excerpt": old_repos.get(name, {}).get("readme_excerpt", "") if readme is None else excerpt(readme, name.split("/")[1]),
+            **summary(repo),
+            "last_push": repo["pushed_at"][:10],
+            "open_issues": repo["open_issues_count"],
+            "license": (repo["license"] or {}).get("spdx_id"),
+            "archived": repo["archived"],
+            **{key: old[key] for key in ("last_release", "contributors") if key in old},
+            **health[name],
+            "readme_excerpt": old.get("readme_excerpt", "") if readme is None else excerpt(readme, name.split("/")[1]),
         }
 
     return {
@@ -263,10 +316,54 @@ def build_board(ranked, config, previous, now):
                 "id": category["id"],
                 "name": category["name"],
                 "repos": [entry(i, repo) for i, repo in enumerate(ranked[category["id"]], start=1)],
+                "followed": [summary(repo) for repo in tracked[category["id"]][config["top_n"]:]],
             }
             for category in config["categories"]
         ],
     }
+
+
+def update_history(history, previous, board, pool):
+    """Add today's star and fork counts to the daily history. Returns the new history.
+
+    history["dates"] lists the days, and each repository has one count per day, or None for a
+    day on which it was not measured. A second run on the same day replaces that day's counts.
+    A repository that leaves the board stays tracked for as long as the searches still find it.
+    """
+    history = history or {"dates": [], "repos": {}}
+    if previous and previous["date"] not in history["dates"]:
+        record_day(history, previous["date"], board_counts(previous))
+    counts = {
+        name: (pool[name]["stargazers_count"], pool[name]["forks_count"]) for name in history["repos"] if name in pool
+    }
+    record_day(history, board["date"], counts | board_counts(board))
+    extra = len(history["dates"]) - HISTORY_DAYS
+    if extra > 0:
+        del history["dates"][:extra]
+        for series in history["repos"].values():
+            del series["stars"][:extra], series["forks"][:extra]
+    return history
+
+
+def board_counts(board):
+    return {
+        repo["name"]: (repo["stars"], repo.get("forks"))
+        for category in board["categories"] for repo in category["repos"] + category.get("followed", [])
+    }
+
+
+def record_day(history, date, counts):
+    dates = history["dates"]
+    if date not in dates:
+        dates.append(date)
+    day = dates.index(date)
+    for name in counts:
+        history["repos"].setdefault(name, {"stars": [], "forks": []})
+    for name, series in history["repos"].items():
+        for values, count in zip((series["stars"], series["forks"]), counts.get(name, (None, None))):
+            values.extend([None] * (len(dates) - len(values)))
+            if count is not None:
+                values[day] = count
 
 
 def escape(text):
@@ -285,7 +382,8 @@ def render(board):
     lines = [
         "# GitHub stars leaderboard",
         "",
-        "The most-starred GitHub repositories in each category, updated every day.",
+        "The most-starred GitHub repositories in each category, updated every day. "
+        f"**[Open the web page]({PAGE_URL})** for category tabs, trends, health checks and comparisons.",
         "",
         f"**Last updated:** {board['updated_at'][:16].replace('T', ' ')} UTC",
         "",
@@ -324,7 +422,9 @@ def render(board):
         "",
         "A [daily job](.github/workflows/update-leaderboard.yml) runs [one script](scripts/update_leaderboard.py), "
         "which searches GitHub by topic, ranks the results by stars and rewrites this page. "
-        "The same data is in [data/leaderboard.json](data/leaderboard.json).",
+        f"It also publishes the [web page]({PAGE_URL}) from [site/index.html](site/index.html). "
+        "The same data is in [data/leaderboard.json](data/leaderboard.json), and the daily star and fork counts are in "
+        "[data/history.json](data/history.json).",
         "",
         "Each repository appears once, in the category that shares the most topics with it. "
         "Reading lists, courses and interview guides are left out. A repository whose owner set no topics "
@@ -335,7 +435,8 @@ def render(board):
         "",
         "To change what is shown, edit [categories.json](categories.json). For each category, `topics` are the GitHub "
         "topics to search and `include` lists repositories to place there by hand. `exclude_topics` and `exclude_repos` "
-        "remove repositories, and `top_n` sets the length of each list. This page is generated, so edits made here are "
+        "remove repositories, `top_n` sets the length of each list and `tracked_per_category` how many are followed "
+        "daily to find fast risers. This page is generated, so edits made here are "
         "overwritten.",
         "",
     ]
@@ -345,9 +446,13 @@ def render(board):
 def main():
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     previous = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
-    ranked = rank(collect(config), config)
-    board = build_board(ranked, config, previous, datetime.now(timezone.utc))
+    history = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
+    pool = collect(config)
+    tracked = rank(pool, config, config["tracked_per_category"])
+    board = build_board(tracked, config, previous, datetime.now(timezone.utc))
+    history = update_history(history, previous, board, pool)
     DATA.parent.mkdir(exist_ok=True)
+    HISTORY.write_text(json.dumps(history, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     DATA.write_text(json.dumps(board, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     README.write_text(render(board), encoding="utf-8")
     print(f"Updated {sum(len(c['repos']) for c in board['categories'])} repositories in {len(board['categories'])} categories.")

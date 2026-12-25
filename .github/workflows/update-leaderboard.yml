@@ -9,10 +9,8 @@ on:
     paths:
       - categories.json
       - scripts/**
+      - site/**
       - .github/workflows/update-leaderboard.yml
-
-permissions:
-  contents: write
 
 concurrency:
   group: update-leaderboard
@@ -21,6 +19,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
 
@@ -36,8 +36,31 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md data/leaderboard.json
+          git add README.md data
           git diff --cached --quiet && exit 0
           git commit -m "Update leaderboard for $(date -u +%F)"
           git pull --rebase
           git push
+
+      - name: Collect the web page
+        run: |
+          mkdir _site
+          cp -r site/. data _site/
+
+      - uses: actions/upload-pages-artifact@v5
+
+  # Needs Settings > Pages > Source set to "GitHub Actions" once.
+  publish:
+    needs: update
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
